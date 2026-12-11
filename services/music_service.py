@@ -79,20 +79,25 @@ def _download_by_url_sync(url: str, fallback_title: str, fallback_performer: str
     out_template = os.path.join(DOWNLOAD_DIR, f"{file_id}.%(ext)s")
     expected_mp3 = os.path.join(DOWNLOAD_DIR, f"{file_id}.mp3")
 
-    ydl_opts = {
-        "format": "bestaudio/bestaudio*/best",
-        "noplaylist": True,
-        "quiet": True,
-        "no_warnings": True,
-        "outtmpl": out_template,
-        "postprocessors": [
-            {
-                "key": "FFmpegExtractAudio",
-                "preferredcodec": "mp3",
-                "preferredquality": "96",
-            }
-        ],
-    }
+   ydl_opts = {
+    "format": "bestaudio/bestaudio*/best",
+    "noplaylist": True,
+    "quiet": True,
+    "no_warnings": True,
+    "outtmpl": out_template,
+    "extractor_args": {
+        "youtube": {
+            "player_client": ["web", "tv_embedded", "android"],
+        }
+    },
+    "postprocessors": [
+        {
+            "key": "FFmpegExtractAudio",
+            "preferredcodec": "mp3",
+            "preferredquality": "96",
+        }
+    ],
+}
     cookie_path = _find_cookie_file()
     if cookie_path:
         ydl_opts["cookiefile"] = cookie_path
