@@ -190,7 +190,7 @@ async def on_pick_track(callback: CallbackQuery) -> None:
     if not track or not callback.message:
         await _safe_callback_answer(
             callback,
-           x`` "ရွေးချယ်မှု သက်တမ်းကုန်သွားပါပြီ။ သီချင်းနာမည်ကို ထပ်ရိုက်ပို့ပြီး ပြန်ရှာပါ။",
+            "ရွေးချယ်မှု သက်တမ်းကုန်သွားပါပြီ။ သီချင်းနာမည်ကို ထပ်ရိုက်ပို့ပြီး ပြန်ရှာပါ။",
             show_alert=True,
         )
         return
