@@ -1,12 +1,15 @@
 import asyncio
 import os
 import uuid
+
 from aiogram import Bot, Dispatcher, F
 from aiogram.client.session.aiohttp import AiohttpSession
+from aiogram.exceptions import TelegramBadRequest, TelegramForbiddenError
 from aiogram.filters import Command, CommandStart
 from aiogram.types import (
     BufferedInputFile,
     CallbackQuery,
+    ErrorEvent,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     Message,
@@ -15,15 +18,9 @@ from dotenv import load_dotenv
 
 from services.lyrics_service import fetch_lyrics
 from services.music_service import download_song_by_url, search_songs
-from aiogram.exceptions import TelegramBadRequest
 
-
- 
 load_dotenv()
-# cookies_content = os.getenv("YTDLP_COOKIES")
-# if cookies_content:
-#     with open("cookies.txt", "w", encoding="utf-8") as f:
-#         f.write(cookies_content)
+
 cookies_content = (os.getenv("YTDLP_COOKIES") or "").strip()
 if cookies_content:
     with open("cookies.txt", "w", encoding="utf-8") as f:
@@ -35,6 +32,14 @@ if not BOT_TOKEN:
     raise RuntimeError("BOT_TOKEN မတွေ့ပါ။ .env ဖိုင်ထဲမှာ ထည့်ပေးပါ။")
 
 dp = Dispatcher()
+
+
+@dp.errors()
+async def handle_telegram_errors(event: ErrorEvent) -> bool:
+    if isinstance(event.exception, TelegramForbiddenError):
+        return True
+    return False
+
 
 search_sessions: dict[str, dict] = {}
 track_pick_cache: dict[str, dict] = {}
