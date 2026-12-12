@@ -81,6 +81,7 @@ def _download_by_url_sync(url: str, fallback_title: str, fallback_performer: str
 
     ydl_opts = {
         "format": "bestaudio/bestaudio*/best",
+        "js_runtimes": {"deno": {}},  # ဒီလိုင်းအသစ်ကို ထည့်ပါ
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
