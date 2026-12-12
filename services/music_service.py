@@ -101,7 +101,7 @@ def _download_by_url_sync(
     #     ],
     # }
     ydl_opts = {
-        "format": "bestaudio/best",
+        # "format": "bestaudio/best",
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
