@@ -101,7 +101,7 @@ def _download_by_url_sync(
     #     ],
     # }
     ydl_opts = {
-        "format": "bestaudio/bestaudio*/best",
+        "format": "bestaudio/best",
         "noplaylist": True,
         "quiet": True,
         "no_warnings": True,
@@ -110,7 +110,7 @@ def _download_by_url_sync(
             {
                 "key": "FFmpegExtractAudio",
                 "preferredcodec": "mp3",
-                "preferredquality": "96",
+                "preferredquality": "128",
             }
         ],
     }
