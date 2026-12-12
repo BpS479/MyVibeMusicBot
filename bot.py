@@ -20,10 +20,15 @@ from aiogram.exceptions import TelegramBadRequest
 
  
 load_dotenv()
-cookies_content = os.getenv("YTDLP_COOKIES")
+# cookies_content = os.getenv("YTDLP_COOKIES")
+# if cookies_content:
+#     with open("cookies.txt", "w", encoding="utf-8") as f:
+#         f.write(cookies_content)
+cookies_content = (os.getenv("YTDLP_COOKIES") or "").strip()
 if cookies_content:
     with open("cookies.txt", "w", encoding="utf-8") as f:
-        f.write(cookies_content)
+        f.write(cookies_content + "\n")
+    print("COOKIES WRITTEN: cookies.txt ready")
 
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 if not BOT_TOKEN:
