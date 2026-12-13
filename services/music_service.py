@@ -102,6 +102,11 @@ def _download_by_url_sync(url: str, fallback_title: str, fallback_performer: str
         "quiet": True,
         "no_warnings": True,
         "outtmpl": out_template,
+        "extractor_args": {
+            "youtube": {
+                "player_client": ["android", "web_safari", "tv_embedded"],
+            }
+        },
         "postprocessors": [
             {
                 "key": "FFmpegExtractAudio",
